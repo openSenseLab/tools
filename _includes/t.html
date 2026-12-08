@@ -1,0 +1,35 @@
+{%- comment -%}
+  Prints a translatable text.
+    {% include t.html key="open" %}          → UI text from _data/i18n.yml
+    {% include t.html v=page.description %}  → field: plain text OR {en: …, de: …}
+  Options: md=true (render Markdown), sub="…" (replaces %s)
+  Plain values are looked up in i18n.yml `values`. If there is something to
+  translate, one <span lang="xx" data-i18n> per language is printed and the
+  language switch shows the right one; otherwise the plain text is printed.
+{%- endcomment -%}
+{%- assign _langs = site.data.i18n.languages -%}
+{%- assign _def = _langs.first.code -%}
+{%- if include.key -%}{%- assign _v = site.data.i18n.ui[include.key] -%}{%- else -%}{%- assign _v = include.v -%}{%- endif -%}
+{%- assign _plain = "" -%}
+{%- assign _isMap = false -%}
+{%- assign _j = _v | jsonify | slice: 0 -%}
+{%- if _j == "{" -%}
+  {%- assign _isMap = true -%}
+{%- else -%}
+  {%- assign _plain = _v | append: "" -%}
+  {%- assign _dict = site.data.i18n.values[_plain] -%}
+  {%- if _dict -%}{%- assign _v = _dict -%}{%- assign _isMap = true -%}{%- endif -%}
+{%- endif -%}
+{%- assign _tag = "span" -%}{%- if include.md -%}{%- assign _tag = "div" -%}{%- endif -%}
+{%- if _isMap -%}
+  {%- for _l in _langs -%}
+    {%- assign _val = _v[_l.code] | default: _v[_def] | default: _plain -%}
+    {%- if include.sub -%}{%- assign _val = _val | replace: "%s", include.sub -%}{%- endif -%}
+    {%- if include.md -%}{%- assign _val = _val | markdownify -%}{%- endif -%}
+    <{{ _tag }} lang="{{ _l.code }}" data-i18n>{{ _val }}</{{ _tag }}>{{ " " }}
+  {%- endfor -%}
+{%- else -%}
+  {%- assign _val = _plain -%}
+  {%- if include.sub -%}{%- assign _val = _val | replace: "%s", include.sub -%}{%- endif -%}
+  {%- if include.md -%}{{ _val | markdownify }}{%- else -%}{{ _val }}{%- endif -%}
+{%- endif -%}

@@ -1,0 +1,7 @@
+{%- if include.tool.screenshot -%}
+  <img src="{{ include.tool.screenshot | relative_url }}" alt="Screenshot: {{ include.tool.title }}" loading="lazy" width="1280" height="800">
+{%- else -%}
+  <div class="placeholder" aria-hidden="true">
+    <img src="{{ '/assets/img/leaf.svg' | relative_url }}" alt="" width="85" height="85">
+  </div>
+{%- endif -%}

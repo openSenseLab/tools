@@ -1,0 +1,121 @@
+# ------------------------------------------------------------
+#  Translations
+#  - languages: shown in the header switch. The FIRST one is the default
+#    and the fallback whenever a translation is missing.
+#  - ui:     texts of the page itself
+#  - values: automatic translations for common field values
+#            (pricing, account, tags, …). Write the English value in a
+#            tool file and it is translated here. Unknown values are
+#            shown as they are.
+#  To add a language: add it to `languages`, then add the new key to
+#  every entry below (missing keys fall back to the default language).
+# ------------------------------------------------------------
+languages:
+  - code: en
+    name: English
+  - code: de
+    name: Deutsch
+
+ui:
+  tagline:
+    en: Useful tools for makerspaces, workshops and education
+    de: Nützliche Tools für Makerspaces, Workshops und Bildung
+  lead:
+    en: A curated collection of software and web tools we use in our makerspace, in workshops and in teaching.
+    de: Eine kuratierte Sammlung von Software und Web-Tools, die wir in unserem Makerspace, in Workshops und in der Lehre nutzen.
+  search_placeholder:
+    en: Search tools, tags, providers…
+    de: Tools, Tags, Anbieter suchen…
+  search_label:
+    en: Search tools
+    de: Tools durchsuchen
+  all:
+    en: All
+    de: Alle
+  no_results:
+    en: No tools match your search.
+    de: Keine Tools gefunden.
+  suggest_one:
+    en: Suggest one?
+    de: Eins vorschlagen?
+  suggest:
+    en: + Suggest a tool
+    de: + Tool vorschlagen
+  by:
+    en: by
+    de: von
+  open:
+    en: Open
+    de: Öffnen
+  provider:
+    en: Provider
+    de: Anbieter
+  details:
+    en: Details
+    de: Details
+  open_tool:
+    en: Open %s
+    de: "%s öffnen"
+  open_source:
+    en: Open source
+    de: Open Source
+  all_tools:
+    en: All tools
+    de: Alle Tools
+  pricing:
+    en: Pricing
+    de: Kosten
+  platforms:
+    en: Platforms
+    de: Plattformen
+  languages:
+    en: Languages
+    de: Sprachen
+  account:
+    en: Account
+    de: Konto
+  audience:
+    en: Audience
+    de: Zielgruppe
+  notes:
+    en: Notes & tips
+    de: Hinweise & Tipps
+  edit:
+    en: ✎ Edit this entry on GitHub
+    de: ✎ Diesen Eintrag auf GitHub bearbeiten
+  footer:
+    en: Curated by <a href="%org_url%">%org%</a> · Missing something? <a href="%suggest_url%">Suggest a tool</a> or <a href="%edit_url%">edit the list on GitHub</a>.
+    de: Kuratiert von <a href="%org_url%">%org%</a> · Fehlt etwas? <a href="%suggest_url%">Tool vorschlagen</a> oder <a href="%edit_url%">die Liste auf GitHub bearbeiten</a>.
+  footer_note:
+    en: Screenshots show third-party websites; all trademarks belong to their owners.
+    de: Die Screenshots zeigen Websites Dritter; alle Marken gehören ihren jeweiligen Inhabern.
+
+values:
+  # Quote keys like "Yes"/"No" – otherwise YAML reads them as true/false.
+  "Yes": { de: Ja }
+  "No": { de: Nein }
+  Free: { de: Kostenlos }
+  Freemium: { de: Freemium }
+  Paid: { de: Kostenpflichtig }
+  Free for education: { de: Kostenlos für Bildung }
+  Not required: { de: Nicht nötig }
+  Optional: { de: Optional }
+  Required: { de: Erforderlich }
+  Browser: { de: Browser }
+  Beginners: { de: Einsteiger }
+  Block coding: { de: Blockprogrammierung }
+  3D printing: { de: 3D-Druck }
+  Laser cutting: { de: Lasercutting }
+  Vinyl cutting: { de: Folienplotten }
+  Simulation: { de: Simulation }
+  Circuits: { de: Schaltungen }
+  Environment: { de: Umwelt }
+  Physics: { de: Physik }
+  Basics: { de: Grundlagen }
+  Games: { de: Spiele }
+  Generator: { de: Generator }
+  Open Data: { de: Open Data }
+  Citizen Science: { de: Citizen Science }
+  Age 8+: { de: ab 8 Jahren }
+  Age 10+: { de: ab 10 Jahren }
+  Age 12+: { de: ab 12 Jahren }

@@ -1,0 +1,39 @@
+name: Suggest a tool
+description: Propose a tool for the list
+title: "Tool: "
+labels: [new tool]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Name
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: Link
+      placeholder: https://
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What is it and why is it useful?
+      description: One or two sentences – how do you use it in the makerspace, workshop or classroom?
+    validations:
+      required: true
+  - type: input
+    id: provider
+    attributes:
+      label: Provider / developer
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options: [Coding, Electronics, 3D Design & Printing, Laser & Vector, Data & Sensors, Other]
+  - type: input
+    id: details
+    attributes:
+      label: Other details
+      placeholder: "e.g. free, open source, browser, account required, age 10+"

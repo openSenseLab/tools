@@ -1,0 +1,26 @@
+{%- assign tool = include.tool -%}
+{%- assign cat = site.data.categories | where: "id", tool.category | first -%}
+{%- capture desc %}{% include t.html v=tool.description %}{% endcapture -%}
+{%- capture cat_label %}{% if cat %}{% include t.html v=cat.label %}{% else %}{{ tool.category }}{% endif %}{% endcapture -%}
+{%- capture tags %}{% include t-list.html v=tool.tags sep=" " %}{% endcapture -%}
+{%- capture haystack -%}{{ tool.title }} {{ tool.provider }} {{ desc }} {{ cat_label }} {{ tags }}{%- endcapture -%}
+<article class="card" data-category="{{ tool.category }}"
+  data-search="{{ haystack | replace: '</span>', ' </span>' | strip_html | strip_newlines | downcase | escape }}">
+  <a class="card-shot" href="{{ tool.url | relative_url }}" tabindex="-1" aria-hidden="true">
+    {% include screenshot.html tool=tool %}
+  </a>
+  <div class="card-body">
+    <p class="card-cat">{{ cat_label }}</p>
+    <h2 class="card-title"><a href="{{ tool.url | relative_url }}">{{ tool.title }}</a></h2>
+    <p class="desc">{{ desc }}</p>
+    <dl class="card-facts">
+      {% if tool.provider %}<div><dt>{% include t.html key="provider" %}</dt><dd>{{ tool.provider }}</dd></div>{% endif %}
+      {% if tool.pricing %}<div><dt>{% include t.html key="pricing" %}</dt><dd>{% include t.html v=tool.pricing %}{% if tool.open_source %} · {% include t.html key="open_source" %}{% endif %}</dd></div>{% endif %}
+      {% if tool.platforms %}<div><dt>{% include t.html key="platforms" %}</dt><dd>{% include t-list.html v=tool.platforms sep=", " %}</dd></div>{% endif %}
+    </dl>
+  </div>
+  <div class="card-foot">
+    <a href="{{ tool.url | relative_url }}">{% include t.html key="details" %}</a>
+    <a class="linked" href="{{ tool.link }}" target="_blank" rel="noopener">{% include t.html key="open" %} {% include arrow.html %}</a>
+  </div>
+</article>

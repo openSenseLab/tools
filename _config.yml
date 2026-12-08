@@ -1,0 +1,39 @@
+# ------------------------------------------------------------
+#  Site settings – change these to fit your space
+# ------------------------------------------------------------
+title: Maker Tools
+tagline: Useful tools for makerspaces, workshops and education
+description: >-
+  A curated, hand-picked collection of software and web tools we use in
+  our makerspace, in workshops and in teaching.
+url: "https://opensenselab.github.io"
+baseurl: "/tools"
+repository: openSenseLab/tools
+
+# Link shown in the header ("Suggest a tool")
+suggest_url: https://github.com/openSenseLab/tools/issues/new?template=suggest-tool.yml
+
+# ------------------------------------------------------------
+#  Every tool is one Markdown file in the _tools folder
+# ------------------------------------------------------------
+collections:
+  tools:
+    output: true
+    permalink: /tool/:name/
+
+defaults:
+  - scope:
+      path: ""
+      type: tools
+    values:
+      layout: tool
+
+markdown: kramdown
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - scripts
+  - _templates
+  - vendor
+  - .github

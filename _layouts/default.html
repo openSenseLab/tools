@@ -1,0 +1,66 @@
+{%- assign langs = site.data.i18n.languages -%}
+{%- assign codes = langs | map: "code" -%}
+<!DOCTYPE html>
+<html lang="{{ codes.first }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page.title %}{{ page.title }} · {% endif %}{{ site.title }}</title>
+  {%- assign desc = page.description | default: site.description -%}
+  {%- if desc[codes.first] %}{% assign desc = desc[codes.first] %}{% endif %}
+  <meta name="description" content="{{ desc | strip_newlines | escape }}">
+  <link rel="icon" type="image/svg+xml" href="{{ '/assets/img/opensenselab-logo.svg' | relative_url }}">
+  <link rel="preload" href="{{ '/assets/fonts/Akrobat-Bold.woff' | relative_url }}" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="{{ '/assets/fonts/Satoshi-Regular.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
+  <style>{% for l in codes %}html[lang="{{ l }}"] [data-i18n]:not([lang="{{ l }}"]){% unless forloop.last %},{% endunless %}{% endfor %}{display:none}</style>
+  <script>
+    window.I18N = { langs: {{ codes | jsonify }}, ui: {{ site.data.i18n.ui | jsonify }} };
+    (function () {
+      var L = window.I18N.langs, pick;
+      try { pick = new URLSearchParams(location.search).get('lang') || localStorage.getItem('lang'); } catch (e) {}
+      if (L.indexOf(pick) === -1) {
+        pick = (navigator.languages || [navigator.language || '']).map(function (x) { return x.slice(0, 2).toLowerCase(); })
+          .filter(function (x) { return L.indexOf(x) !== -1; })[0] || L[0];
+      }
+      document.documentElement.lang = pick;
+    })();
+  </script>
+  <script src="{{ '/assets/js/i18n.js' | relative_url }}" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="{{ '/' | relative_url }}">
+        <img src="{{ '/assets/img/opensenselab-logo.svg' | relative_url }}" alt="" width="44" height="45">
+        <span>{{ site.title }}</span>
+      </a>
+      <div class="header-actions">
+        {%- if langs.size > 1 %}
+        <div class="lang-switch" role="group" aria-label="Language">
+          {%- for l in langs %}
+          <button type="button" data-set-lang="{{ l.code }}" lang="{{ l.code }}" title="{{ l.name }}">{{ l.code | upcase }}</button>
+          {%- endfor %}
+        </div>
+        {%- endif %}
+        <a class="leaf-btn" href="{{ site.suggest_url }}">{% include t.html key="suggest" %}</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    {{ content }}
+  </main>
+
+  {%- assign org = site.repository | split: '/' | first -%}
+  {%- capture org_url %}https://github.com/{{ org }}{% endcapture -%}
+  {%- capture edit_url %}https://github.com/{{ site.repository }}/tree/main/_tools{% endcapture -%}
+  {%- capture footer %}{% include t.html key="footer" %}{% endcapture -%}
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>{{ footer | replace: "%org_url%", org_url | replace: "%org%", org | replace: "%suggest_url%", site.suggest_url | replace: "%edit_url%", edit_url }}</p>
+      <p class="muted">{% include t.html key="footer_note" %}</p>
+    </div>
+  </footer>
+</body>
+</html>

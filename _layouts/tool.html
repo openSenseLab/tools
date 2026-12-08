@@ -1,0 +1,48 @@
+---
+layout: default
+---
+{%- assign cat = site.data.categories | where: "id", page.category | first -%}
+<article class="wrap detail">
+  <a class="back" href="{{ '/' | relative_url }}">{% include arrow.html %} {% include t.html key="all_tools" %}</a>
+
+  <div class="detail-grid">
+    <div class="detail-shot">
+      {% include screenshot.html tool=page %}
+    </div>
+
+    <div class="detail-info">
+      <span class="badge">{% include t.html v=cat.label %}</span>
+      <h1>{{ page.title }}</h1>
+      {% if page.provider %}
+      <p class="provider">{% include t.html key="by" %} {% if page.provider_url %}<a href="{{ page.provider_url }}" target="_blank" rel="noopener">{{ page.provider }}</a>{% else %}{{ page.provider }}{% endif %}</p>
+      {% endif %}
+      <p class="lead">{% include t.html v=page.description %}</p>
+
+      <a class="btn" href="{{ page.link }}" target="_blank" rel="noopener">{% include t.html key="open_tool" sub=page.title %}
+        {% include arrow.html %}</a>
+
+      <dl class="facts">
+        {% if page.pricing %}<div><dt>{% include t.html key="pricing" %}</dt><dd>{% include t.html v=page.pricing %}</dd></div>{% endif %}
+        {% if page.open_source != nil %}<div><dt>{% include t.html key="open_source" %}</dt><dd>{% if page.open_source %}{% include t.html v="Yes" %}{% else %}{% include t.html v="No" %}{% endif %}</dd></div>{% endif %}
+        {% if page.platforms %}<div><dt>{% include t.html key="platforms" %}</dt><dd>{% include t-list.html v=page.platforms sep=", " %}</dd></div>{% endif %}
+        {% if page.languages %}<div><dt>{% include t.html key="languages" %}</dt><dd>{{ page.languages | join: ", " }}</dd></div>{% endif %}
+        {% if page.account %}<div><dt>{% include t.html key="account" %}</dt><dd>{% include t.html v=page.account %}</dd></div>{% endif %}
+        {% if page.audience %}<div><dt>{% include t.html key="audience" %}</dt><dd>{% include t.html v=page.audience %}</dd></div>{% endif %}
+      </dl>
+
+      {% if page.tags %}
+      <ul class="tags">{% for t in page.tags %}<li>{% include t.html v=t %}</li>{% endfor %}</ul>
+      {% endif %}
+    </div>
+  </div>
+
+  {%- assign body = content | strip -%}
+  {%- if page.notes or body != "" %}
+  <section class="notes">
+    <h2>{% include t.html key="notes" %}</h2>
+    {% if page.notes %}{% include t.html v=page.notes md=true %}{% else %}{{ content }}{% endif %}
+  </section>
+  {%- endif %}
+
+  <p class="edit"><a href="https://github.com/{{ site.repository }}/edit/main/{{ page.path }}">{% include t.html key="edit" %}</a></p>
+</article>

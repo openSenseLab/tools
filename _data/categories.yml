@@ -1,0 +1,27 @@
+# Categories used for filtering. Labels can be translated (see _data/i18n.yml).
+# "id" is what you write in a tool's
+# `category:` field.
+- id: coding
+  label:
+    en: Coding
+    de: Programmieren
+- id: electronics
+  label:
+    en: Electronics
+    de: Elektronik
+- id: 3d
+  label:
+    en: 3D Design & Printing
+    de: 3D-Design & -Druck
+- id: laser
+  label:
+    en: Laser & Vector
+    de: Laser & Vektor
+- id: print
+  label:
+    en: Print & Plot
+    de: Drucken & Plotten
+- id: data
+  label:
+    en: Data & Sensors
+    de: Daten & Sensoren
