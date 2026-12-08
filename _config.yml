@@ -6,12 +6,12 @@ tagline: Useful tools for makerspaces, workshops and education
 description: >-
   A curated, hand-picked collection of software and web tools we use in
   our makerspace, in workshops and in teaching.
-url: "https://opensenselab.github.io"
-baseurl: "/tools"
+url: "https://tools.opensenselab.org"
+baseurl: "/"
 repository: openSenseLab/tools
 
 # Link shown in the header ("Suggest a tool")
-suggest_url: https://github.com/openSenseLab/tools/issues/new?template=suggest-tool.yml
+suggest_url: https://tools.opensenselab.org
 
 # ------------------------------------------------------------
 #  Every tool is one Markdown file in the _tools folder
